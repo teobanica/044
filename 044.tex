@@ -1,0 +1,837 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,tikz}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\textwidth=160mm
+\textheight=220mm
+\topmargin=5mm
+\hoffset=-20mm
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+
+\begin{document}
+
+\title[Orthogonal group integrals]{Gaussian conditioning for orthogonal group integrals}
+\author{Teo and Claude}
+
+\subjclass[2020]{60B15 (15B52, 33C45, 41A60)}
+\keywords{Orthogonal group, Gaussian conditioning, Legendre polynomial, Lagrangian duality}
+
+\begin{abstract}
+We show that the polynomial integrals over the first $p$ rows of $O_N$ can be written as integrals over the Lagrange multipliers of the orthogonality conditions, the columns becoming independent Gaussian vectors, with complex covariance, integrated against a complex weight. At $p=2$ this gives a one-variable formula, which proves some conjectures from previous work, via balanced hypergeometric series, and leads to the exact asymptotics of the two-row integrals with all exponents equal, the parity of $N$ appearing via Legendre polynomials. At $p=3$ the remainder of $N$ modulo $4$ comes into play, and we find the maxima and the growth rates, for any $N$, by using quaternions and Lagrangian duality.
+\end{abstract}
+
+\maketitle
+
+{\baselineskip=13pt\tableofcontents}
+
+\section*{Introduction}
+
+The polynomial integrals over the orthogonal group $O_N$ are the following quantities, depending on a matrix of exponents $a\in M_{p\times q}(\mathbb N)$, with the integration being with respect to the Haar measure:
+$$I(a)=\int_{O_N}\prod_{ij}u_{ij}^{a_{ij}}\,du.$$
+
+The standard tool for computing such integrals is the Weingarten formula \cite{col,csn,sew,wei}, whose modern theory is surveyed in \cite{cmn}. This formula expresses $I(a)$ as a sum over pairs of pairings, weighted by the Weingarten function, the inverse of the Gram matrix of the pairings. It is extremely efficient in the regime ``degree fixed, $N\to\infty$'', relevant for random matrices and quantum information \cite{csn,dsh}, but less so in the opposite regime, ``$N$ fixed, degree $\to\infty$'', needed in relation with the Hadamard conjecture \cite{bcs}, where the size of the Gram matrix explodes, and where this matrix can even be singular, the Weingarten function being then defined via a pseudo-inverse \cite{cmv}.
+
+In the case $p=2$, the monomial integrals were studied in physics by Ullah \cite{ull}, and by Gorin \cite{gor}, who introduced Fourier variables for the orthogonality condition, and obtained two-vector formulae for any parity of the exponents, see also \cite{glo} for the other classical groups. An elementary approach to $I(a)$ was developed in \cite{int}, then extended in \cite{cgi}. This approach was based on an ``elementary expansion'' of $I(a)$, and led to several remarkable invariance properties of the two-row integrals, called flipping, compression and transmutation, all proved by heavy combinatorics. For the first rows of $U_N$, a formula for the integrals was found in \cite{cco}.
+
+We present here a simple probabilistic approach to these questions, based on Gaussian conditioning. The first $p$ rows of $u\in O_N$ are, up to normalization, a Gaussian $p\times N$ matrix conditioned to have orthogonal rows, and the conditioning can be performed with Lagrange multipliers, the key point being that the Fourier transform of the conditioning factorizes over the columns. Our first result is as follows:
+
+\begin{theoremA}
+The integral $I(a)$ over $O_N$ is given, for $N>p(p-1)$ and $a$ having even row sums, by
+$$I(a)=\frac{1}{\prod_im_{N-p+1}(A_i/2)}\cdot\frac{\int\det(1-iS)^{-N/2}\prod_j\gamma_{a^j}((1-iS)^{-1})\,dS}{\int\det(1-iS)^{-N/2}\,dS},$$
+with $S$ symmetric with $0$ on the diagonal, $a^j$ being the columns of $a$, $A_i$ the row sums, $m_M(j)=M(M+2)\ldots(M+2j-2)$, and $\gamma_c(\Sigma)$ the moments of the Gaussian law of covariance $\Sigma$.
+\end{theoremA}
+
+In other words, the columns of $u\in O_N$ behave as independent Gaussian vectors, with a complex covariance, the Gaussian moments being integrated against a weight which can be complex. With respect to \cite{gor}, the new features are the simultaneous conditioning of all the pairs of rows, with zero-diagonal multipliers, the factorization over the columns via the Wick formula, and, at $p=2$, the use of the latitude of $u_{11}$ as a single variable. At $p=2$ there is only one multiplier, and the formula can be rewritten as an integral over the group itself, as follows:
+
+\begin{theoremB}
+For $a,b\in\mathbb N^q$ having even sums $A,B$, and any $N\geq\max(2,q)$, we have
+$$m_{N-1}(A/2)\,m_{N-1}(B/2)\,I\begin{pmatrix}a\\ b\end{pmatrix}=\int_{O_N}\prod_{j=1}^q\gamma_{a_jb_j}(u_{11})\,du,$$
+where $\gamma_{ab}(t)=E[X^aY^b]$, for $(X,Y)$ Gaussian with $E[X^2]=E[Y^2]=1-t^2$ and $E[XY]=it\sqrt{1-t^2}$.
+\end{theoremB}
+
+This formula gives short proofs of the flipping, compression and transmutation properties from \cite{int,cgi}. In the $2\times2$ case, it allows us to prove the formulae conjectured in \cite{int}, which were still open in \cite{cgi}, by identifying the integrals with balanced ${}_4F_3$ series, of Racah type, via a Jacobi polynomial expansion, and it shows that no formula as a single product of factorials can exist in general.
+
+Finally, we investigate the regime ``$N$ fixed, degree $\to\infty$'', for two rows and all exponents equal. With $\mathbb I_p$ the all-one $p\times N$ matrix, at $p=2$, the column factor becomes a Legendre polynomial, and we have:
+
+\begin{theoremC}
+We have, with $k\to\infty$, with $C_N$ being an explicit constant,
+$$I(2k\mathbb I_2)\simeq C_NM_N^kk^{-(2N-3)/2},$$
+where $M_N=N^{-2N}$ for $N$ even, and $M_N=(N-1)^{1-N}(N+1)^{-1-N}$ for $N$ odd.
+\end{theoremC}
+
+The parity of $N$ appears here in a quite interesting way: in the saddle-point analysis of the Legendre formula, the Fourier modes correspond to the $\pm1$ walks with $N$ steps, and the mode $0$ exists precisely when $N$ is even. The proof of Theorem C uses Laplace's method on the Stiefel manifold, and extends to $p$ rows. At $p=3$ the remainder of $N$ modulo $4$ appears, and by using a reduction to weighted problems on $V_3(\mathbb R^4)$, solved via quaternions, and Lagrangian duality on the orthants of $\mathbb R^3$, we obtain:
+
+\begin{theoremD}
+The three-row integrals $I(2k\mathbb I_3)$ over $O_N$ detect the remainder of $N$ modulo $4$, as follows:
+\begin{enumerate}
+\item We have $\lim_kI(2k\mathbb I_3)^{1/k}=N^{-3N}$ if and only if $4|N$.
+
+\item We have $I(2k\mathbb I_3)\simeq C_N\Pi_N^kk^{-(3N-6)/2}$ for any $N\geq3$, with $\Pi_N=N^{-3N}$ for $N=0(4)$, with $\Pi_N=N^{-3N}(M^{2M}/((M-1)^{M-1}(M+1)^{M+1}))^2$, $M=N/2$, for $N=2(4)$, and with $\Pi_N$ explicit for $N$ odd, for instance $\Pi_3=(16/729)^3$.
+
+\item In the joint exponent behind Theorem A, the stationary points above the maximum points have $S=0$ when $4|N$, and $S$ purely imaginary otherwise.
+\end{enumerate}
+\end{theoremD}
+
+Here (1) is Theorem 6.5, and (2) comes from Theorem 5.5, Theorem 7.7 and Theorem 8.3, the maximum points being explicit deformations of the tetrahedral partial Hadamard configurations, and their optimality being proved by using the Lagrange matrix of these configurations as a dual variable, on each orthant of $\mathbb R^3$. As for (3), this is Proposition 5.4, and in the language of walks, the tetrahedral walks with $N$ steps can close precisely when $4|N$. Observe also that, in (2), we have $N^{3N}\Pi_N\simeq(N-1)/(N+2),(N-2)/(N+2),(N-2)/(N+1)$ for $N=1,2,3(4)$, up to relative errors of order $1/N^3$, as explained in Section 8. 
+
+The paper is organized as follows: 1 contains the general theory, 2-3 deal with the two-row and $2\times2$ cases, 4-5 deal with the asymptotics, and 6-8 deal with the three-row case.
+
+\medskip
+
+\noindent{\bf Acknowledgements.} We would like to thank GPT for a very useful referee report.
+
+\section{Gaussian conditioning}
+
+We first recall some basic facts about Gaussian matrices. Let $X$ be a $p\times N$ matrix with independent standard real Gaussian entries, with $p\leq N$. We denote by $x_1,\ldots,x_p\in\mathbb R^N$ its rows, and by $x^{(1)},\ldots,x^{(N)}\in\mathbb R^p$ its columns.
+
+\begin{proposition}
+We have $X=W^{1/2}U$, where $W=XX^t$ is a Wishart matrix, of density proportional to $\det W^{(N-p-1)/2}e^{-tr(W)/2}$, and where $U$ is uniform on the Stiefel manifold $V_p(\mathbb R^N)$ of $p\times N$ matrices with orthonormal rows, independent of $W$.
+\end{proposition}
+
+\begin{proof}
+This is well-known, see \cite{mui}. The independence comes from the invariance of the law of $X$ under the right action of $O_N$, which preserves $W$.
+\end{proof}
+
+Observe that the law of $U$ in the above statement is the law of the first $p$ rows of a Haar orthogonal matrix. Now when conditioning $W$ to be diagonal, its density becomes a product, and we obtain the following statement:
+
+\begin{proposition}
+Conditionally on $\langle x_k,x_l\rangle=0$ for $k\neq l$, in the sense of the disintegration of the law of $X$ with respect to the off-diagonal entries of $W$, which have a continuous joint density, the squared norms $w_k=||x_k||^2$ are independent $\chi^2_{N-p+1}$ variables, independent of the normalized rows $x_k/||x_k||$, which are the first $p$ rows of a Haar orthogonal matrix. Thus, with $A_i$ the row sums of $a$, assumed to be even,
+$$E\Big[\prod_{ij}X_{ij}^{a_{ij}}\,\Big|\,\langle x_k,x_l\rangle=0,\forall k\neq l\Big]=\prod_im_{N-p+1}(A_i/2)\cdot I(a),$$
+where $m_M(j)=E[(\chi^2_M)^j]=M(M+2)\ldots(M+2j-2)$.
+\end{proposition}
+
+\begin{proof}
+On the diagonal matrices, the Wishart density becomes $\prod_kw_k^{(N-p-1)/2}e^{-w_k/2}$, which is the density of independent $\chi^2_{N-p+1}$ variables. Since $U$ is independent of $W$, and $x_k=\sqrt{w_k}u_k$ when $W$ is diagonal, this gives the result.
+\end{proof}
+
+The point now is that the above conditioning can be performed with Lagrange multipliers, and that the Fourier transform of the conditioning factorizes over the columns. Indeed, for $S\in M_p(\mathbb R)$ symmetric, with $0$ on the diagonal, we have the following formula:
+$$\sum_{k<l}S_{kl}\langle x_k,x_l\rangle=\frac{1}{2}\sum_{j=1}^Nx^{(j)t}Sx^{(j)}.$$
+
+Thus, when tilting the law of $X$ by $e^{\frac{i}{2}tr(SW)}$, the columns remain independent, each of them becoming a Gaussian vector with complex covariance $(1-iS)^{-1}$, with normalization constant $\det(1-iS)^{-1/2}$. We use the following notation:
+
+\begin{definition}
+For $c\in\mathbb N^p$ and $\Sigma\in M_p(\mathbb C)$ symmetric we set
+$$\gamma_c(\Sigma)=\sum_\pi\prod_{(r,s)\in\pi}\Sigma_{i_ri_s},$$
+with the sum over the pairings $\pi$ of the multi-index $i=(1^{c_1},\ldots,p^{c_p})$.
+\end{definition}
+
+By the Wick formula, for $\Sigma$ positive definite this is the moment $E[\prod_iY_i^{c_i}]$ of a centered Gaussian vector $Y$ of covariance $\Sigma$, and $\gamma_c(\Sigma)$ is the analytic extension of this moment to the complex symmetric matrices. We can now formulate our main result, as follows:
+
+\begin{theorem}
+For $N>p(p-1)$, and any $a\in M_{p\times q}(\mathbb N)$ with $q\leq N$, having even row sums, we have
+$$I(a)=\frac{1}{\prod_im_{N-p+1}(A_i/2)}\cdot\frac{\int\det(1-iS)^{-N/2}\prod_j\gamma_{a^j}((1-iS)^{-1})\,dS}{\int\det(1-iS)^{-N/2}\,dS},$$
+with the integrals over the symmetric $S\in M_p(\mathbb R)$ having $0$ on the diagonal, with $a^j$ being the columns of $a$, and with $\det(1-iS)^{-N/2}=\exp[-(N/2)tr\log(1-iS)]$, the branch being continued from $S=0$.
+\end{theorem}
+
+\begin{proof}
+By Fourier inversion, the conditional expectation in Proposition 1.2 is the ratio of the Fourier integrals of $E[\prod X_{ij}^{a_{ij}}e^{\frac{i}{2}tr(SW)}]$ and $E[e^{\frac{i}{2}tr(SW)}]$, over the multipliers $S$. By the above discussion, these quantities factorize over the columns, and this gives the formula. As for the convergence, we have $||(1-iS)^{-1}||\leq1$, so the factors $\gamma_{a^j}$ are bounded, and $|\det(1-iS)|=\prod_\lambda(1+\lambda^2)^{1/2}\geq(1+||S||^2)^{1/2}$, over the eigenvalues $\lambda$ of $S$, with $||S||$ being the Hilbert-Schmidt norm, so the integrals converge absolutely when $N/2$ is bigger than the dimension $p(p-1)/2$ of the space of multipliers. Finally, when a column sum is odd, both sides vanish.
+\end{proof}
+
+The above result is the elementary expansion of \cite{int,cgi} in disguise. Indeed, when expanding $\prod_j\gamma_{a^j}$ by using the Wick formula, the type of a pairing and the combinatorial coefficients $K_r$ from \cite{cgi} appear exactly, and the values of $I$ on the elementary matrices become moments of the random covariance $(1-iS)^{-1}$.
+
+The same method applies to the unitary group $U_N$, with complex Gaussian entries and Hermitian multipliers, the moments of the squared row norms becoming Pochhammer symbols, and to the symplectic group $Sp_N$, in the usual $\beta$-pattern. In what follows we restrict the attention to $O_N$.
+
+The zero diagonal of the multipliers breaks the invariance of the problem under the conjugation by $O_p$. This can be fixed by conditioning the whole Gram matrix. The resulting weight $e^{-\frac{i}{2}tr(S)}\det(1-iS)^{-N/2}$ is of the type considered by Hua \cite{hua}, and studied in detail by Neretin \cite{ne1,ne2}, see also \cite{cki}, where the two-vector generating integral with Gram multipliers is computed, and we have:
+
+\begin{theorem}
+For $N>p(p+1)$, and any $a\in M_{p\times q}(\mathbb N)$ with $q\leq N$, we have
+$$I(a)=\frac{\int e^{-\frac{i}{2}tr(S)}\det(1-iS)^{-N/2}\prod_j\gamma_{a^j}((1-iS)^{-1})\,dS}{\int e^{-\frac{i}{2}tr(S)}\det(1-iS)^{-N/2}\,dS},$$
+with the integrals over all the symmetric matrices $S\in M_p(\mathbb R)$, the weight in the integrals being invariant under the conjugation by $O_p$.
+\end{theorem}
+
+\begin{proof}
+Conditionally on $W=1$ the matrix $X$ is uniform on $V_p(\mathbb R^N)$, by Proposition 1.1, so $I(a)$ is the ratio of the Fourier integrals of $E[\prod X_{ij}^{a_{ij}}e^{\frac{i}{2}tr(S(W-1))}]$ and $E[e^{\frac{i}{2}tr(S(W-1))}]$, over all symmetric $S$, and we can conclude as in the proof of Theorem 1.4, the space of multipliers having now dimension $p(p+1)/2$. As a check, at $p=1$ and for $a$ even, the odd moments being $0$, the formula reads $E[u_{11}^a]=(a-1)!!\int e^{-is/2}(1-is)^{-(N+a)/2}ds/\int e^{-is/2}(1-is)^{-N/2}ds$, and the Fourier transform of the Gamma laws gives indeed $(a-1)!!/(N(N+2)\ldots(N+a-2))$. Observe also that the denominator reduces to an integral over the eigenvalues of $S$, of Selberg type, while in the numerator only the average of $\prod_j\gamma_{a^j}$ over $O_p$ is invariant.
+\end{proof}
+
+\section{The two-row formulae}
+
+At $p=2$ there is only one multiplier, and the integral over it can be rewritten as an integral over the group itself. We first discuss the orthogonal case. Here the multiplier is a real number $s$, and with $s=\tan\theta$ we have the following formula:
+$$(1-iS)^{-1}=\begin{pmatrix}\cos^2\theta&i\sin\theta\cos\theta\\ i\sin\theta\cos\theta&\cos^2\theta\end{pmatrix}.$$
+
+Also, the weight becomes $(1+s^2)^{-N/2}ds=\cos^{N-2}\theta\,d\theta$, which is the law of the latitude $\theta$ on the sphere $S^{N-1}$, given by $u_{11}=\sin\theta$. The laws of $u_{11}$ are as follows:
+
+\begin{center}
+\begin{tikzpicture}[xscale=3,yscale=1.6]
+\draw[->] (-1.1,0) -- (1.15,0) node[right] {$t$};
+\draw[->] (0,0) -- (0,1.35);
+\draw[thick,magenta] (-1,0.5) -- (1,0.5);
+\draw[thick,magenta!70,domain=-1:1,samples=60] plot (\x,{0.75*(1-\x*\x)});
+\draw[thick,magenta!40,domain=-1:1,samples=60] plot (\x,{1.09375*(1-\x*\x)^3});
+\node at (0.55,0.62) {\small$N=3$};
+\node at (0.75,0.33) {\small$N=5$};
+\node at (0.25,1.15) {\small$N=9$};
+\node[below] at (-1,0) {\small$-1$}; \node[below] at (1,0) {\small$1$};
+\end{tikzpicture}
+\end{center}
+
+With these remarks in hand, Theorem 1.4 at $p=2$ takes the following form:
+
+\begin{theorem}
+For any $a,b\in\mathbb N^q$ with $A=\sum a_j$, $B=\sum b_j$ even, and any $N\geq\max(2,q)$,
+$$m_{N-1}(A/2)\,m_{N-1}(B/2)\,I\begin{pmatrix}a\\ b\end{pmatrix}=\int_{O_N}\prod_{j=1}^q\gamma_{a_jb_j}(u_{11})\,du,$$
+where $\gamma_{ab}(t)=E[X^aY^b]$, for $(X,Y)$ Gaussian with $E[X^2]=E[Y^2]=1-t^2$ and $E[XY]=it\sqrt{1-t^2}$.
+\end{theorem}
+
+\begin{proof}
+This follows from Theorem 1.4 and the above discussion, the zero-diagonal determinant being $1+s^2$, so that the integrals converge absolutely for any $N\geq2$.
+\end{proof}
+
+Explicitly, by counting the pairings of $a+b$ points having $l$ mixed strings, we have the following formula, with the usual double factorials, and with the convention $(-1)!!=1$:
+$$\gamma_{ab}(t)=\sum_l\binom{a}{l}\binom{b}{l}l!\,(a-l-1)!!\,(b-l-1)!!\,(it)^l(1-t^2)^{(a+b-l)/2}.$$
+
+The sum is over the numbers $l\leq\min(a,b)$ having the parity of $a$ and $b$. In the even case, we obtain hypergeometric polynomials, as follows:
+
+\begin{proposition}
+For $a,b\in\mathbb N$ and $x=t^2$ we have the formula
+$$\frac{\gamma_{2a,2b}(t)}{(2a-1)!!(2b-1)!!}=(1-x)^{a+b}\,{}_2F_1\Big(-a,-b;\frac{1}{2};\frac{-x}{1-x}\Big)=(1-x)^b\,{}_2F_1\Big(-a,b+\frac{1}{2};\frac{1}{2};x\Big),$$
+which are polynomials of degree $a+b$ in $x$, symmetric in $a,b$.
+\end{proposition}
+
+\begin{proof}
+The first formula follows from $\binom{2a}{2r}\binom{2b}{2r}(2r)!(2a-2r-1)!!(2b-2r-1)!!=(2a-1)!!(2b-1)!!\frac{(-a)_r(-b)_r}{(1/2)_rr!}$, and the second one follows from the first one via the Pfaff transformation.
+\end{proof}
+
+Thus, in the normalization $\Phi$ from \cite{int}, the main formula there becomes a one-variable integral, of a product of such polynomials, over the law of $u_{11}^2$, namely $Beta(1/2,(N-1)/2)$.
+
+We have checked all the above formulae against the exact Weingarten formula, with the program wg.py, computing the integrals by inverting the Gram matrices of pairings, and the program tworow.py, implementing Theorem 2.1. The two-row formulae agree exactly, for all tested exponents, and the program threerow.py checks Theorem 1.4 at $p=3$, by numerical cubature over the multipliers. As a first application, we have the following result, where $J_N(a,b)$ denotes the right hand side of Theorem 2.1, which is the normalized integral appearing there:
+
+\begin{theorem}
+The two-row integrals have the following properties:
+\begin{enumerate}
+\item Flipping: $J_N(a,b)$ is invariant under exchanging $a_j$ and $b_j$, for any $j$.
+
+\item Compression: columns $(2r_1,0),\ldots,(2r_s,0)$ can be merged into $(2r,0)$, with $r=\sum_ir_i$, up to the factor $\prod_i(2r_i-1)!!/(2r-1)!!$.
+
+\item Transmutation: appending a column $(2r,0)$ multiplies $J_{N+2r}(a,b)$ by $(2r-1)!!((N-1)/2)_r/(N/2)_r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), the Gaussian pair $(X,Y)$ is exchangeable. For (2), the column factor of $(2r,0)$ is $\gamma_{2r,0}(t)=(2r-1)!!(1-t^2)^r$. For (3), this factor is absorbed into the law of $u_{11}$, which is proportional to $(1-t^2)^{(N-3)/2}dt$, and the normalization comes from $E[(1-t^2)^r]=((N-1)/2)_r/(N/2)_r$, the law of $t^2$ being $Beta(1/2,(N-1)/2)$.
+\end{proof}
+
+\section{Hypergeometric aspects}
+
+In this section we discuss the $2\times2$ case. Here the integral in Theorem 2.1 involves only 2 column factors, and we have the following formula, with the polynomials $Q_{ab}(x)$ appearing in Proposition 2.2, namely $Q_{ab}(x)=(1-x)^b{}_2F_1(-a,b+\frac{1}{2};\frac{1}{2};x)$:
+
+\begin{proposition}
+For $a,b,c,d\in\mathbb N$ we have the formula
+$$\frac{m_{N-1}(a+c)\,m_{N-1}(b+d)}{(2a-1)!!(2b-1)!!(2c-1)!!(2d-1)!!}\,I\begin{pmatrix}2a&2c\\ 2b&2d\end{pmatrix}=E\left[Q_{ab}(x)Q_{cd}(x)\right],$$
+with the expectation over $x\sim Beta(1/2,(N-1)/2)$, the law of $u_{11}^2$.
+\end{proposition}
+
+\begin{proof}
+This is Theorem 2.1 at $q=2$, combined with Proposition 2.2.
+\end{proof}
+
+In \cite{int}, the following function was introduced, and shown to be symmetric in $a,b,c,d$, by using the flipping property, with $x!!=(x-1)(x-3)\ldots$ in the convention there:
+$$f(a,b,c,d)=\frac{1}{(a+d+N-2)!!(b+c+N-2)!!}\,I\begin{pmatrix}a&c\\ b&d\end{pmatrix}.$$
+
+Two explicit formulae were conjectured for this function in \cite{int}, Conjecture 7.4 for $a,b,c,d$ even, and Conjecture 7.5 for $a,b,c,d$ odd, based on computer evidence. With Proposition 3.1, these conjectures can be tested in exact rational arithmetic, and the program conj.py checks that both hold, for all the entries $\leq8$ of the right parity, and for $N=6,7,9,12$, which is 3524 cases. We will prove them now. The key observation is that the polynomials in Proposition 3.1 are Jacobi polynomials. With the normalization $R_n^{(\alpha,\beta)}(x)={}_2F_1(-n,n+\alpha+\beta+1;\alpha+1;x)$, these polynomials are orthogonal on $[0,1]$ with respect to $x^\alpha(1-x)^\beta dx$, and we have:
+$$Q_{ab}(x)=(1-x)^bR_a^{(-1/2,b-a)}(x).$$
+
+Since $Q_{ab}=Q_{ba}$, we can assume $a\leq b$ and $c\leq d$. In the integral of $Q_{ab}Q_{cd}$ against the law of $x$, the factor $(1-x)^{b+d}$ modifies this law into $x^{-1/2}(1-x)^\mu dx$, with $\mu=(N-3)/2+b+d$, and it is natural to expand both polynomials in the Jacobi basis $R_k^{(-1/2,\mu)}$ of this new law. This leads to the following result, where $(x)_n=x(x+1)\ldots(x+n-1)$:
+
+\begin{theorem}
+For $a,b,c,d\in\mathbb N$ and $e\in\{0,1\}$, with $M=(N-1)/2+e$ and $S=a+b+c+d$, we have
+$$I\begin{pmatrix}2a+e&2c+e\\ 2b+e&2d+e\end{pmatrix}=\varepsilon_eP\cdot{}_4F_3\left(\begin{matrix}-a,\ -c,\ M+b+d,\ \frac{N-2}{2}\\ M+b,\ M+d,\ \frac{1}{2}-e-a-c\end{matrix};1\right),$$
+with $\varepsilon_0=1$ and $\varepsilon_1=-1/((N-1)N(N+2))$, and with the following prefactor,
+$$P=\frac{(e+\frac{1}{2})_b(e+\frac{1}{2})_d(e+\frac{1}{2})_{a+c}(M+b)_c(M+d)_a}{(M)_{a+c}(\frac{N}{2}+2e)_S},$$
+the ${}_4F_3$ series being balanced, of Racah type.
+\end{theorem}
+
+\begin{proof}
+Set $h=1/2+e$, $B=M+b+d$ and $K=h+B-1$. For $e=0$ by Proposition 3.1, and for $e=1$ by the same computation, each odd column factor being $it\sqrt{1-t^2}$ times a polynomial of the same type, the integral is, up to the sign $(-1)^e$, to the double factorials, and to the beta mass $(1/2)_e((N-1)/2)_{b+d+e}/(N/2)_{b+d+2e}$, the expectation of $J_{ab}J_{cd}$ with respect to the law $Beta(h,B)$, where $J_{ab}(x)={}_2F_1(-a,b+h;h;x)$. The Jacobi polynomials $R_j(x)={}_2F_1(-j,j+K;h;x)$ are orthogonal for this law, and with $A_j=E[J_{ab}R_j]$, Rodrigues' formula, $j$ integrations by parts and the Chu-Vandermonde summation give, for $0\leq j\leq a$,
+$$A_0=\frac{(B-b)_a}{(h+B)_a},\quad\frac{A_j}{A_0}=\frac{(-1)^j(-a)_j(b+h)_j(B)_j}{(h)_j(B-b)_j(h+B+a)_j},\quad E[R_j^2]=\frac{j!(B)_j}{(h)_j(K)_j}\cdot\frac{K}{K+2j}.$$
+
+Here the norm is read by continuity when $K=0$, which happens for $N=2$, $e=0$ and $b=d=0$, where $R_j(x)=T_j(1-2x)$ are Chebyshev polynomials for the arcsine law, with $E[R_0^2]=1$ and $E[R_j^2]=1/2$ for $j>0$. With $A_j'$ being the coefficients for $(c,d)$, orthogonality gives $E[J_{ab}J_{cd}]=\sum_jA_jA_j'/E[R_j^2]$, which is a terminating very-well-poised ${}_7F_6$ series, with leading parameter $K$, and with the other upper parameters being $1+K/2,b+h,d+h,B,-a,-c$. Whipple's transformation \cite{aar,bai}, with $-a$ terminating and $b+h,d+h$ paired, turns it into the balanced ${}_4F_3$ series in the statement, and the prefactors follow by collecting the terms.
+\end{proof}
+
+At $a=b=c=d=1$ and $e=0$, the ${}_4F_3$ series has 2 terms, and equals $(N^2+4N+15)/(3(N+1)^2)$, and we recover the value in Theorem 3.4 below. The program racah.py checks Theorem 3.2 against the two-row formula from Theorem 2.1, in exact arithmetic, for all $a,b,c,d\leq3$, both parities and $N=3,\ldots,8,11,14$, which is 4096 cases, and also checks the above formulae for $A_j$ and $E[R_j^2]$. Now by applying Whipple's transformation backwards, with a different choice of parameters, we obtain:
+
+\begin{theorem}
+With notations as above, $\alpha=(N-3)/2+e$, and products over $x\in\{a,b,c,d\}$, we have
+$$I\begin{pmatrix}2a+e&2c+e\\ 2b+e&2d+e\end{pmatrix}=\varepsilon_eP'\cdot{}_7F_6\left(\begin{matrix}\alpha,\ 1+\frac{\alpha}{2},\ \frac{N-2}{2},\ -a,\ -b,\ -c,\ -d\\ \frac{\alpha}{2},\ \frac{1}{2}+e,\ M+a,\ M+b,\ M+c,\ M+d\end{matrix};1\right),$$
+the series being very-well-poised, and with the following prefactor,
+$$P'=\prod_x\frac{(e+\frac{1}{2})_x}{(M)_x}\cdot\frac{(M)_{a+d}(M)_{b+c}}{(\frac{N}{2}+2e)_S},$$
+which is symmetric under the permutations of $a,b,c,d$ which preserve the pairing $\{a,d\},\{b,c\}$. In particular, Conjectures 7.4 and 7.5 from \cite{int}, which were still open in \cite{cgi}, hold.
+\end{theorem}
+
+\begin{proof}
+The above ${}_7F_6$ series is the one from Conjectures 7.4 and 7.5 in \cite{int}, written with Pochhammer symbols, and the computation of the prefactors is straightforward. As for the equality, Whipple's transformation \cite{aar,bai}, applied to this series, with leading parameter $\alpha=M-1$, with the terminating parameter $-a$, with the parameters $-b,-d$ paired, and with the parameters $(N-2)/2,-c$ kept, produces the ${}_4F_3$ series of Theorem 3.2, with the multiplier $(M)_a(h+c)_a/((h)_a(M+c)_a)$, where $h=1/2+e$, and multiplying $P'$ by this multiplier gives $P$.
+\end{proof}
+
+Thus the series in \cite{int} is symmetric in $a,b,c,d$, as it should be, and the normalization by $(a+d+N-2)!!(b+c+N-2)!!$ chosen there corresponds to the factor $(M)_{a+d}(M)_{b+c}$. At $(N,e)=(3,0)$ we have $\alpha=0$, and the series is understood as a limit, with zeroth term $1$, the factor $(\alpha)_j(1+\alpha/2)_j/(\alpha/2)_j=(\alpha)_j(\alpha+2j)/\alpha$ tending to $2\cdot j!$, for $j\geq1$. With this convention, the program racah.py checks Theorem 3.3 as well, on the same 4096 cases.
+
+On the other hand, Dougall's summation theorem does not apply to the above ${}_7F_6$ series, the ${}_4F_3$ series in Theorem 3.2 is not summable in general, and no single product of factorials can compute the $2\times2$ integrals. Here are a few values, computed with Proposition 3.1, the denominators being products of linear factors in $N$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$(a,b,c,d)$&numerator of $I(^a_b{\ }^c_d)$&denominator of $I(^a_b{\ }^c_d)$\\
+\hline
+$(1,1,1,1)$&$-1$&$(N-1)N(N+2)$\\
+\hline
+$(3,1,1,1)$&$-3$&$(N-1)N(N+2)(N+4)$\\
+\hline
+$(2,2,2,2)$&$N^2+4N+15$&$(N-1)N(N+1)(N+2)(N+4)(N+6)$\\
+\hline
+$(4,2,2,2)$&$3(N^2+6N+29)$&$(N-1)N(N+1)(N+2)(N+4)(N+6)(N+8)$\\
+\hline
+$(4,4,2,2)$&$9(N^2+8N+55)$&$(N-1)N(N+1)(N+2)(N+4)(N+6)(N+8)(N+10)$\\
+\hline
+\end{tabular}
+\end{center}
+
+We see that irreducible quadratic factors appear in the numerators. Since products of factorials in $N$ can only produce linear factors, we obtain the following statement, which ends the hope from \cite{int} of having single products of factorials:
+
+\begin{theorem}
+The integrals $I(^a_b{\ }^c_d)$ over $O_N$ are not, in general, of the form $\lambda\mu^N\prod_i\Gamma(N/2+\alpha_i)^{\pm1}$, with $\lambda,\mu,\alpha_i$ real, on each parity class of $N$, a class which contains the products of factorials and double factorials of numbers $N+c$. For instance, we have
+$$\int_{O_N}u_{11}^2u_{12}^2u_{21}^2u_{22}^2\,du=\frac{N^2+4N+15}{(N-1)N(N+1)(N+2)(N+4)(N+6)},$$
+with the numerator being irreducible over $\mathbb Q$, its roots being $-2\pm i\sqrt{11}$.
+\end{theorem}
+
+\begin{proof}
+The formula follows from Theorem 3.2, as explained above, or directly from Proposition 3.1, by computing the Beta moments, and the irreducibility is clear. For a function $f$ of the above form, $f(N+2)/f(N)=\mu^2\prod_i(N/2+\alpha_i)^{\pm1}$ is a rational function with real zeros and poles, while for the above integral this quotient has the nonreal zeros $-4\pm i\sqrt{11}$, which do not cancel, the other factors being linear.
+\end{proof}
+
+\section{Legendre polynomials}
+
+We discuss now the regime ``$N$ fixed, degree $\to\infty$''. We restrict attention to the two-row integrals with all exponents equal, and we denote by $\mathbb I_p$ the all-one $p\times N$ matrix. In this case all the column factors are equal, and they are given by Legendre polynomials, as follows:
+
+\begin{proposition}
+With $t=u_{11}$, and with $P_n$ being the Legendre polynomials, we have
+$$m_{N-1}(kN)^2\,I(2k\mathbb I_2)=((2k-1)!!)^{2N}\int_{O_N}\left((1-t^2)^k\frac{P_{2k}(t)}{P_{2k}(0)}\right)^Ndu,$$
+the integrand depending only on the first entry of $u\in O_N$.
+\end{proposition}
+
+\begin{proof}
+In the orthogonal case, the column factor from Proposition 2.2 is $(1-x)^k{}_2F_1(-k,k+\frac{1}{2};\frac{1}{2};x)$, which is proportional to the Jacobi polynomial $P_k^{(-1/2,0)}(1-2x)$, and the quadratic transformation of Jacobi polynomials \cite{aar,sze} gives $P_{2k}(t)/P_{2k}(0)$.
+\end{proof}
+
+Here is the column factor, at $k=5$, along with its envelope $(1-t^2)^k$. The oscillations of $P_{2k}$ produce heavy cancellations in the integral, which are responsible for the parity phenomena below:
+
+\begin{center}
+\begin{tikzpicture}[xscale=4,yscale=1.6]
+\draw[->] (-1.1,0) -- (1.15,0) node[right] {$t$};
+\draw[->] (0,-0.8) -- (0,1.25);
+\draw[magenta!40,thick,domain=-1:1,samples=60] plot (\x,{(1-\x*\x)^5});
+\draw[magenta,thick,smooth] plot coordinates {(-1,0) (-0.9,0) (-0.85,-0.001) (-0.8,-0.007) (-0.75,-0.017) (-0.7,-0.012) (-0.65,0.03) (-0.6,0.106) (-0.55,0.178) (-0.5,0.182) (-0.45,0.066) (-0.4,-0.165) (-0.35,-0.438) (-0.3,-0.638) (-0.25,-0.651) (-0.2,-0.428) (-0.15,-0.011) (-0.1,0.472) (-0.05,0.855) (0,1) (0.05,0.855) (0.1,0.472) (0.15,-0.011) (0.2,-0.428) (0.25,-0.651) (0.3,-0.638) (0.35,-0.438) (0.4,-0.165) (0.45,0.066) (0.5,0.182) (0.55,0.178) (0.6,0.106) (0.65,0.03) (0.7,-0.012) (0.75,-0.017) (0.8,-0.007) (0.85,-0.001) (0.9,0) (1,0)};
+\node[below] at (-1,0) {\small$-1$}; \node[below] at (1,0) {\small$1$};
+\end{tikzpicture}
+\end{center}
+
+Let us look now at the asymptotics, heuristically. With $t=\sin\theta$, the integrand is
+$$\cos^{2kN}\theta\left(\frac{P_{2k}(\sin\theta)}{P_{2k}(0)}\right)^N,$$
+and near $\theta=0$ the Legendre ratio behaves like $\cos(2k\theta)$. Expanding $\cos^N$ produces the Fourier modes $e^{2imk\theta}$, with $m\in\{N,N-2,\ldots,-N\}$, which are the endpoints of the $\pm1$ walks with $N$ steps. By steepest descent, the mode $m$ has its saddle point at $\tan\theta=im/N$, and contributes at exponential rate $e^{kE_m}$, where:
+$$E_m=\log\frac{N^{2N}}{(N-m)^{N-m}(N+m)^{N+m}}.$$
+
+Thus the mode $m=0$, which is present precisely when $N$ is even, gives the rate $N^{-2N}$, and for $N$ odd the best modes are $m=\pm1$, corresponding to the walks which end as close to $0$ as possible:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[magenta!30] (-0.3,0) -- (4.3,0);
+\draw[magenta,thick] (0,0) -- (1,1) -- (2,0) -- (3,-1) -- (4,0);
+\draw[magenta!60,thick,dashed] (0,0) -- (1,-1) -- (2,0) -- (3,1) -- (4,0);
+\foreach \x/\y in {0/0,1/1,2/0,3/-1,4/0,1/-1,3/1} \fill[magenta] (\x,\y) circle (1.5pt);
+\node at (2,-1.7) {\small$\pm1$ walks, $N=4$};
+\begin{scope}[xshift=7cm,yshift=-0.6cm]
+\draw[magenta!30] (-0.3,0.6) -- (3.3,0.6);
+\draw[magenta,thick] (0,0.6) -- (1,1.6) -- (2,0.6) -- (3,1.6);
+\draw[magenta!60,thick,dashed] (0,0.6) -- (1,-0.4) -- (2,0.6) -- (3,-0.4);
+\foreach \x/\y in {0/0.6,1/1.6,2/0.6,3/1.6,1/-0.4,3/-0.4} \fill[magenta] (\x,\y) circle (1.5pt);
+\node at (1.5,-1.1) {\small$\pm1$ walks, $N=3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+The above discussion is of course heuristic, and making it rigorous directly would require the uniform asymptotics of the Legendre polynomials \cite{sze}, but the exact asymptotics, with the full expansion in powers of $1/k$, will follow in Section 5 from Laplace's method on $V_2(\mathbb R^N)$.
+
+The values $e^{E_m}$ predicted by the above heuristics are in fact exact, as shown by the following result, which computes the maximum of the integrand on the first $2$ rows:
+
+\begin{theorem}
+The maximum of $\prod_jx_j^2y_j^2$ over the orthonormal pairs $x,y\in\mathbb R^N$ is
+$$M_N=\max_{m=N(2)}\frac{1}{(N-m)^{N-m}(N+m)^{N+m}},$$
+which equals $N^{-2N}$ for $N$ even, and $(N-1)^{1-N}(N+1)^{-1-N}$ for $N$ odd. Thus, we have $\lim_kI(2k\mathbb I_2)^{1/k}=M_N$, for any $N\geq2$.
+\end{theorem}
+
+\begin{proof}
+With $z=x+iy$ and $v_j=z_j^2/2$, the orthonormality conditions become $\sum_jv_j=0$ and $\sum_j|v_j|=1$, as in \cite[Section 8]{cgi}, and since $x_jy_j=Im(v_j)$, we must maximize $\prod_jIm(v_j)^2$. Replacing $v_j$ by $i\,Im(v_j)$ keeps $\sum_jv_j=0$ and decreases $\sum_j|v_j|$, so after rescaling we can assume that $v_j=ib_j$, with $b\in\mathbb R^N$ satisfying $\sum_jb_j=0$ and $\sum_j|b_j|=1$. If $p$ of the $b_j$ are negative, these sum to $-1/2$, and the positive ones sum to $1/2$, so by AM-GM in each class the maximum is $(2p)^{-2p}(2N-2p)^{2p-2N}$, which with $m=N-2p$ gives the formula. Finally, the limits are the maxima, because the $L^k$ norms converge to the sup norm.
+\end{proof}
+
+\section{Laplace asymptotics}
+
+In this section we compute the exact asymptotics of $I(2k\mathbb I_2)$, by using Laplace's method on the Stiefel manifold $V_p(\mathbb R^N)$, of dimension $d=pN-p(p+1)/2$, embedded into $\mathbb R^{pN}$, with the induced metric. Let $F(u)=\sum_{ij}\log u_{ij}^2$, so that the integrand of $I(2k\mathbb I_2)$ is $e^{kF}$. We first look at the points of the form $u=H/\sqrt{N}$, with $H$ a $p\times N$ partial Hadamard matrix, that is, a matrix with $\pm1$ entries and orthogonal rows, which are the maximum points of $F$, whenever they exist.
+
+\begin{lemma}
+At any point $u=H/\sqrt{N}$ as above, the Hessian of $F$ on $V_p(\mathbb R^N)$ is $-4N$ times the metric.
+\end{lemma}
+
+\begin{proof}
+Consider a curve $u(s)$ on $V_p(\mathbb R^N)$, with $u(0)=H/\sqrt{N}$, $u'(0)=\xi$, $u''(0)=\eta$. By differentiating twice $uu^t=1$, the diagonal entries give $\sum_j\eta_{ij}u_{ij}=-\sum_j\xi_{ij}^2$, for any $i$. Now since $1/u_{ij}=Nu_{ij}$ and $1/u_{ij}^2=N$, we obtain
+$$(F\circ u)''(0)=\sum_{ij}\left(\frac{2\eta_{ij}}{u_{ij}}-\frac{2\xi_{ij}^2}{u_{ij}^2}\right)=-2N||\xi||^2-2N||\xi||^2=-4N||\xi||^2.$$
+
+Since $u(0)$ is a critical point, this second derivative is the Hessian, and we are done.
+\end{proof}
+
+In the two-row case with $N$ odd, the maximum points are not of this type. By the proof of Theorem 4.2, they are given by $|x_j|=|y_j|=|b_j|^{1/2}$ and $x_jy_j=b_j$, where $b$ has $(N+1)/2$ entries of one sign, equal to $\pm1/(N+1)$, and $(N-1)/2$ entries of the other sign, equal to $\mp1/(N-1)$.
+
+\begin{lemma}
+In the two-row case with $N$ odd, at any maximum point, the Hessian of $F$ has eigenvalues $-4N$, $-4(N+1)$, $-4(N-1)$, with multiplicities $N-1$, $(N-1)/2$, $(N-3)/2$.
+\end{lemma}
+
+\begin{proof}
+In the coordinates $v_j=z_j^2/2$ from the proof of Theorem 4.2, the metric becomes $\sum_j|dv_j|^2/(2|v_j|)$, and $F=\sum_j2\log|Im(v_j)|$. Writing $v_j=ib_j+\alpha_j+i\beta_j$, the constraints are $\sum_j\alpha_j=\sum_j\beta_j=0$, and, at second order, $\sum_jsgn(b_j)\beta_j=-\sum_j\alpha_j^2/(2|b_j|)$. By using these constraints, the second order part of $F$ is found to be $-N\sum_j\alpha_j^2/|b_j|-\sum_j\beta_j^2/b_j^2$, with the $\beta_j$ summing to $0$ in each sign class. Comparing with the metric gives the eigenvalues $-4N$ in the $\alpha$ directions, and $-4/|b_j|$ in the $\beta$ directions, which gives the result.
+\end{proof}
+
+With these ingredients, Laplace's method on a compact manifold \cite{won}, with finitely many nondegenerate maximum points, gives the exact asymptotics. Let $|S^{m-1}|=2\pi^{m/2}/\Gamma(m/2)$ be the area of the unit sphere of $\mathbb R^m$, and we recall that the volume of $V_2(\mathbb R^N)$ in the induced metric is $\sqrt{2}\,|S^{N-1}|\,|S^{N-2}|$, the factor $\sqrt{2}$ coming from the rotations in the plane of the rows.
+
+\begin{theorem}
+For $N\geq2$ and $k\to\infty$ we have $I(2k\mathbb I_2)=C_NM_N^kk^{-(2N-3)/2}(1+O(1/k))$, with $M_N$ as in Theorem 4.2, and with $C_N$ given by
+$$C_N=\frac{n_N(2\pi)^{(2N-3)/2}}{\sqrt{2}\,|S^{N-1}|\,|S^{N-2}|\,\sqrt{D_N}},$$
+where $n_N=2^N\binom{N}{N/2}$ and $D_N=(4N)^{2N-3}$ for $N$ even, and where $n_N=2^{N+1}\binom{N}{(N-1)/2}$ and $D_N=(4N)^{N-1}(4N+4)^{(N-1)/2}(4N-4)^{(N-3)/2}$ for $N$ odd.
+\end{theorem}
+
+\begin{proof}
+The maximum points of $F$ are those found in the proof of Theorem 4.2, and they are finite in number. For $N$ even, they are the points $(\varepsilon,\delta)/\sqrt{N}$ with $\varepsilon,\delta\in\{\pm1\}^N$ orthogonal, and there are $2^N\binom{N}{N/2}$ of them. For $N$ odd, there are $2$ choices for the sign pattern of the large entries of $b$, $\binom{N}{(N-1)/2}$ choices for their positions, and $2^N$ choices for the signs of $x$. By Lemma 5.1 and Lemma 5.2 these points are nondegenerate, with Hessian determinant $D_N$, and Laplace's method gives the result.
+\end{proof}
+
+For instance at $N=3$ we obtain $C_3=1/(4\sqrt{\pi})$. We have checked Theorem 5.3 against the exact values of $I(2k\mathbb I_2)$, computed with Proposition 4.1 up to $k=40$. The program rate2.py computes these exact values, and the program laplace2b.py extrapolates the quantities $I(2k\mathbb I_2)M_N^{-k}k^{(2N-3)/2}$ in $1/k$. Also, the program hessp.py computes the Hessians numerically, and confirms Lemma 5.1 and Lemma 5.2. Here are the results, along with the growth rates of $I(2k\mathbb I_2)$, normalized by $N^{2N}$, computed with rate2.py:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$N$&$C_N$, extrapolated&$C_N$, Theorem 5.3&rate\\
+\hline
+3&0.1410473959&0.1410473959&0.711914060\\
+\hline
+4&0.0264463867&0.0264463867&0.9999993\\
+\hline
+5&0.01410474&0.01410474&0.817618\\
+\hline
+6&0.002667&0.002666&--\\
+\hline
+\end{tabular}
+\end{center}
+
+At $p=3$, Theorem 1.4 gives $I(2k\mathbb I_3)$ as a 3-variable integral, with $\det(1-iS)=1+s_{12}^2+s_{13}^2+s_{23}^2+2is_{12}s_{13}s_{23}$. When $4|N$, the asymptotics are given by Theorem 5.5 below, and in general by Theorem 8.3. In order to understand how the condition $4|N$ appears in Theorem 1.4, observe that, since $\gamma_c(\Sigma)$ is a Gaussian moment, and $Re(1-iS)=1$, we can write Theorem 1.4, formally, as a joint integral over the multipliers $S$ and over $x\in M_{p\times N}(\mathbb R)$, of the following quantity:
+$$\prod_{ij}x_{ij}^{2k}\exp\Big(-\frac{1}{2}\sum_jx_j^t(1-iS)x_j\Big).$$
+
+Here the factors $\det(1-iS)^{1/2}$ coming from the normalization of the column factors cancel with the weight $\det(1-iS)^{-N/2}$. Now with $k\to\infty$ the relevant points are the critical points of the exponent, and we have:
+
+\begin{proposition}
+The critical points of $E(x,S)=k\sum_{ij}\log x_{ij}^2-\frac{1}{2}\sum_jx_j^t(1-iS)x_j$, with $x$ real, $x_{ij}\neq0$, and $S$ complex symmetric with zero diagonal, are the points
+$$x=\sqrt{2kN}\,u,\qquad S=\frac{i}{2N}(\Lambda-2N),$$
+with $u$ a critical point of $F$ on $V_p(\mathbb R^N)$, and $\Lambda$ its Lagrange matrix, as in Lemma 6.2 below. In particular, at the maximum points the multiplier $S$ is $0$ precisely when $p\times N$ partial Hadamard matrices exist.
+\end{proposition}
+
+\begin{proof}
+The equations $\partial E/\partial s_{il}=0$ state that the rows of $x$ are orthogonal, and the equations $\partial E/\partial x_{ij}=0$ read $2k/x_{ij}=((1-iS)x)_{ij}$. Multiplying by $x_{ij}$ and summing over $j$ gives $\sum_jx_{ij}^2=2kN$, so $x=\sqrt{2kN}\,u$ with $u\in V_p(\mathbb R^N)$, and the equations become $2/u_{ij}=(2N(1-iS)u)_{ij}$, which are the Lagrange equations, with $\Lambda=2N(1-iS)$. Finally, $\Lambda=2N$ forces $u_{ij}^2=1/N$ for all $i,j$, by multiplying $2/u_{ij}=2Nu_{ij}$ by $u_{ij}$, so the last assertion follows from Theorem 4.2 and Theorem 6.5.
+\end{proof}
+
+Thus, at $p=3$, the multiplier $S^*$ at the joint stationary points above the maximum points is the origin precisely when $4|N$, and is purely imaginary otherwise. This is only a heuristic description of the asymptotics, which will be established on the real Stiefel manifold, because the reduced $S$-integral is oscillatory, and a contour deformation through $S^*$ would require a separate argument. At $N=3$, the matrix $1-iS^*=\Lambda/(2N)$ is even singular. The program saddle.py computes $S^*$ at the points $T_N$, finding $S^*=0$ for $4|N$, $S^*=i(0,0,2/N)$ for $N=2(4)$ in suitable coordinates, and for instance $S^*=i(-0.1937,-0.1937,0.1937)$ at $N=5$, with the order $(s_{12},s_{13},s_{23})$. Also, heuristically, near $S=0$ the $4$ pairs of solutions of $c\circ(1-iS)c=2$, which govern the column factors, produce oscillations along the $4$ vertices of the tetrahedron from Section 6, and the mode $0$ survives in the $N$-th power precisely when the tetrahedral walks with $N$ steps can close, that is, when $4|N$, exactly as for the $\pm1$ walks in Section 4.
+
+The above method works in fact for any number of rows, the case of two rows and $N$ odd being the only one requiring a separate Hessian computation. The volume of $V_p(\mathbb R^N)$ in the induced metric being $2^{p(p-1)/4}\prod_{i=1}^p|S^{N-i}|$, with one factor $\sqrt{2}$ for each pair of rows, we obtain:
+
+\begin{theorem}
+Assume that there exist $p\times N$ partial Hadamard matrices, and let $h_{pN}$ be their number. Then with $d=pN-p(p+1)/2$, we have
+$$I(2k\mathbb I_p)=\frac{h_{pN}(2\pi)^{d/2}}{2^{p(p-1)/4}\prod_{i=1}^p|S^{N-i}|\,(4N)^{d/2}}\cdot N^{-pNk}k^{-d/2}\left(1+O\Big(\frac{1}{k}\Big)\right)$$
+with $k\to\infty$. In particular, the integrals $I(2k\mathbb I_p)$ over $O_N$ determine the number of partial Hadamard matrices.
+\end{theorem}
+
+\begin{proof}
+By AM-GM on each row, the maximum points of $F$ are the points $H/\sqrt{N}$, with $H$ partial Hadamard, and by Lemma 5.1 they are nondegenerate, with Hessian $-4N$ times the metric. Thus Laplace's method gives the result.
+\end{proof}
+
+\section{The three-row case}
+
+In this section we discuss the case $p=3$, where the remainder of $N$ modulo $4$ comes into play. As before, the growth rate of $I(2k\mathbb I_3)$ is the maximum of the function $\prod_{ij}u_{ij}^2$ on the Stiefel manifold $V_3(\mathbb R^N)$, which by AM-GM on each row is at most $N^{-3N}$, with equality precisely at the normalized partial Hadamard matrices. We first recall the following well-known fact:
+
+\begin{proposition}
+For $N\geq3$, there exist $3\times N$ partial Hadamard matrices if and only if $4|N$.
+\end{proposition}
+
+\begin{proof}
+Up to multiplying the columns by $-1$, we can assume that the first row is $(1,\ldots,1)$. The columns are then of the form $(1,a,b)$ with $a,b=\pm1$, and if the 4 possible columns appear $n_{++},n_{+-},n_{-+},n_{--}$ times, the orthogonality of the rows reads $\sum a=\sum b=\sum ab=0$, which forces all these numbers to be equal to $N/4$. Conversely, the matrix having $N/4$ columns of each type is partial Hadamard.
+\end{proof}
+
+In the language of Section 4, the vectors $(a,b,ab)$ are the vertices of a regular tetrahedron in $\mathbb R^3$, and the above argument states that a walk with $N$ steps on these vertices returns to $0$ precisely when each vertex is used $N/4$ times. This suggests that in the 3-variable integral of Theorem 1.4, the remainder of $N$ modulo $4$ appears via such tetrahedral walks:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\coordinate (O) at (0,0);
+\coordinate (A) at (0,1.2); \coordinate (B) at (-1.1,-0.5); \coordinate (C) at (1.1,-0.5); \coordinate (D) at (0.25,-0.1);
+\draw[magenta!30] (A) -- (B) -- (C) -- cycle; \draw[magenta!30,dashed] (A) -- (D); \draw[magenta!30,dashed] (B) -- (D); \draw[magenta!30,dashed] (C) -- (D);
+\foreach \P in {A,B,C,D} \draw[magenta,thick,->] (O) -- (\P);
+\node[above] at (A) {\small$(1,1,1)$}; \node[left] at (B) {\small$(1,-1,-1)$}; \node[right] at (C) {\small$(-1,1,-1)$}; \node[right] at (0.3,0.05) {\small$(-1,-1,1)$};
+\end{tikzpicture}
+\end{center}
+
+When $4\nmid N$, the maximum of $\prod_{ij}u_{ij}^2$ on $V_3(\mathbb R^N)$ is harder to find, and we first computed it numerically, with the program max3.py, which maximizes $\sum_{ij}\log u_{ij}^2$ with many random starting points, and also computes the Hessian at the maximum points. Here are the normalized maxima, $N^{3N}\max$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$N$&3&5&6&7&9&10&11&14\\
+\hline
+$N^{3N}\max$&0.20810&0.57231&0.50682&0.62464&0.72742&0.66851&0.74996&0.75074\\
+\hline
+\end{tabular}
+\end{center}
+
+We see that the case $N=2(4)$ is worse than the neighboring odd cases. For $N$ odd, the maximum points are invariant, up to permutations of the columns and signs, under the permutations of the 3 rows. More precisely, there are $r$ flat columns, with $Nu_{ij}^2=t$, and $s$ triples of columns, obtained by permuting the rows of a column with $Nu_{ij}^2=(\beta,\beta,\alpha)$, as follows:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$N$&$r$&$s$&$t$&$\alpha$&$\beta$\\
+\hline
+3&0&1&--&0.333333&1.333333\\
+\hline
+5&2&1&0.720759&1.480506&1.038988\\
+\hline
+7&1&2&1.430501&0.738417&1.023166\\
+\hline
+9&3&2&0.821367&1.244017&1.011966\\
+\hline
+\end{tabular}
+\end{center}
+
+At all these maximum points, the Hessian of $F=\sum_{ij}\log u_{ij}^2$ is negative definite, so that Laplace's method applies as in Section 5, once the maximum points are known, and this will be done in Section 8. The structure of these points can be understood via the Lagrange equations, as follows:
+
+\begin{lemma}
+At any critical point $u$ of $F=\sum_{ij}\log u_{ij}^2$ on $V_p(\mathbb R^N)$ there is a symmetric matrix $\Lambda\in M_p(\mathbb R)$ with $\Lambda_{ii}=2N$ for any $i$, such that each column $c$ of $u$ satisfies
+$$c_i(\Lambda c)_i=2,\quad\forall i.$$
+Thus, if this system has finitely many complex solutions, the columns of $u$ take at most $2^p$ values, that is, at most $2^{p-1}$ values up to sign.
+\end{lemma}
+
+\begin{proof}
+The constraint being $uu^t=1$, the Lagrange equations read $2/u_{ij}=(\Lambda u)_{ij}$, with $\Lambda$ symmetric. Multiplying by $u_{ij}$ gives the equations in the statement, and summing over $j$ gives $2N=(\Lambda uu^t)_{ii}=\Lambda_{ii}$. Finally, by Bezout's theorem, a system of $p$ quadratic equations in $p$ variables has at most $2^p$ isolated solutions, which come here in pairs $\pm c$.
+\end{proof}
+
+At $p=2$, we recover the 2 sign classes in the proof of Theorem 4.2. At $p=3$, the finiteness assumption in Lemma 6.2 is automatic, due to the special shape of the system:
+
+\begin{proposition}
+For $p=3$, and any symmetric matrix $\Lambda\in M_3(\mathbb R)$ with $\Lambda_{ii}=m>0$, the system $c_i(\Lambda c)_i=2$ has at most $8$ solutions $c\in\mathbb R^3$. Thus, at any critical point of $F$ on $V_3(\mathbb R^N)$, the columns take at most $4$ values up to sign.
+\end{proposition}
+
+\begin{proof}
+Write $\Phi_i(c)=c_i(\Lambda c)_i$, $c=(x,y,z)$, and $l_{ij}=\Lambda_{ij}$ for $i\neq j$. The solutions lie on the cone $\Phi_1=\Phi_2=\Phi_3$, given by the conics
+$$q=m(x^2-y^2)+z(l_{13}x-l_{23}y),\qquad r=m(x^2-z^2)+y(l_{12}x-l_{23}z),$$
+whose determinants are $m(l_{13}^2-l_{23}^2)/4$ and $m(l_{12}^2-l_{23}^2)/4$. If $q,r$ have no common component, they have at most $4$ common points in $P^2(\mathbb C)$, by Bezout, and each line through $0$ meets $\Phi_1=2$ in at most $2$ points, so we have at most $8$ solutions. The conics are not proportional, because of their $y^2$ coefficients, so a common component must be a line, and both conics must be reducible, which gives $|l_{12}|=|l_{13}|=|l_{23}|=\lambda$. By conjugating with a diagonal sign matrix, which does not change the problem, we can assume $l_{12}=l_{13}=\lambda\geq0$. If $l_{23}=\lambda$ we have $q=(x-y)(m(x+y)+\lambda z)$ and $r=(x-z)(m(x+z)+\lambda y)$, with a common factor only when $\lambda=m$, namely $x+y+z$, and on this plane $\Phi_1=mx(x+y+z)=0$, so the plane contains no solution, and the other common points are on the line $x=y=z$. If $l_{23}=-\lambda$ we have $q=(x+y)(m(x-y)+\lambda z)$ and $r=(x+z)(m(x-z)+\lambda y)$, with no common factor. Thus in all cases we have at most $8$ solutions, and the last assertion follows from Lemma 6.2.
+\end{proof}
+
+At $p=3$, the 4 possible pairs of columns are deformations of the 4 vertices of the above tetrahedron. The program finite.py checks Proposition 6.3 numerically, on random matrices $\Lambda$ and on the special families appearing in the proof, finding at most $8$ solutions. Numerically, the maximum points use all 4 pairs, with the most balanced multiplicities, and with $\Lambda_{ii}=2N$, as computed by max3.py:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$N$&5&6&7&9&10&11\\
+\hline
+multiplicities&$(2,1,1,1)$&$(2,2,1,1)$&$(2,2,2,1)$&$(3,2,2,2)$&$(3,3,2,2)$&$(3,3,3,2)$\\
+\hline
+\end{tabular}
+\end{center}
+
+This suggests reducing the problem to weighted problems with few columns. For a composition $n=(n_1,\ldots,n_m)$ of $N$, with $n_k\geq1$, we set
+$$G_p(n)=\max_{D\in V_p(\mathbb R^m)}\sum_{ik}n_k\log D_{ik}^2-p\sum_kn_k\log n_k,$$
+with the maximum over the $p\times m$ matrices $D$ having orthonormal rows. We have then:
+
+\begin{proposition}
+The maximum of $F$ on $V_p(\mathbb R^N)$ is at least $G_p(n)$, for any composition $n$ of $N$. Moreover, if a maximum point has at most $m$ columns up to sign, with multiplicities $n_1,\ldots,n_m$, then the maximum is $G_p(n)$.
+\end{proposition}
+
+\begin{proof}
+Given $D\in V_p(\mathbb R^m)$, consider the $p\times N$ matrix $u$ having $n_k$ columns equal to $c_k=D^k/\sqrt{n_k}$, with $D^k$ the columns of $D$. Then $uu^t=\sum_kn_kc_kc_k^t=DD^t=1$, and $F(u)=\sum_{ik}n_k\log(D_{ik}^2/n_k)$, which gives the first assertion. Conversely, if a maximum point $u$ has columns $\pm c_k$ with multiplicities $n_k$, the matrix $D$ with columns $\sqrt{n_k}c_k$ has orthonormal rows, and $F(u)$ is the quantity maximized in $G_p(n)$.
+\end{proof}
+
+Thus, by Proposition 6.3 and Proposition 6.4, the three-row problem reduces to a finite family of weighted problems on $V_3(\mathbb R^4)$, indexed by the compositions of $N$ into $4$ parts. We will study these weighted problems in the next section. For the moment, let us record the following consequence of Proposition 6.1:
+
+\begin{theorem}
+For $p=3$ and $N\geq3$ we have $\lim_kI(2k\mathbb I_3)^{1/k}=N^{-3N}$ if and only if $4|N$. Thus the three-row integrals detect the remainder of $N$ modulo $4$, exactly as the two-row integrals detect the parity of $N$.
+\end{theorem}
+
+\begin{proof}
+The limit is the maximum of $\prod_{ij}u_{ij}^2$, because the $L^k$ norms converge to the sup norm, and this maximum is $N^{-3N}$ precisely when there exist $3\times N$ partial Hadamard matrices, which happens precisely when $4|N$, by Proposition 6.1.
+\end{proof}
+
+\section{Quaternionic reduction}
+
+In this section we study the weighted problems $G_3(n)$ from Section 6, we find explicit candidates for the three-row maxima, and we prove that these candidates are the global maxima, for any $N$. We first investigate which compositions $n$ of $N$ into $4$ parts give the maximum. The program weighted.py computes $G_3$ on all the compositions of $N$, the balanced ones winning by far. For instance at $N=10$, the 3 best compositions give the following values of $N^{3N}e^{G_3}$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$n$&$(2,2,3,3)$&$(2,2,2,4)$&$(1,3,3,3)$\\
+\hline
+$N^{3N}e^{G_3(n)}$&0.668506&0.327543&0.248213\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus, the more a column is used, the smaller the product of its squared entries, and this phenomenon will be the key to the proof of the maximum, at the end of this section.
+
+Let us look now at the weighted problems themselves. Any $D\in V_3(\mathbb R^4)$ can be completed into a matrix of $SO_4$, and since $SO_4=(S^3\times S^3)/\pm1$, via the action $h\to phq^*$ on the quaternions, we obtain:
+
+\begin{proposition}
+Any $D\in V_3(\mathbb R^4)$ appears as 3 rows of the matrix of the map $h\to phq^*$, with $p,q$ unit quaternions, in the basis $1,i,j,k$. Thus, the entries of $D$ are bilinear forms in $(p,q)$, and $G_3(n)$ is the maximum over $S^3\times S^3$ of the quantity $\sum_{ik}n_k\log D_{ik}(p,q)^2-3\sum_kn_k\log n_k$, which is a $6$-dimensional problem, instead of a $3N-6$ dimensional one.
+\end{proposition}
+
+\begin{proof}
+This follows from the well-known description of $SO_4$ via pairs of unit quaternions, the last row of the completed matrix being chosen as to have determinant $1$.
+\end{proof}
+
+The program quat.py implements this, and confirms that it reproduces $G_3$. Moreover, at the optimum, the pairs $(p,q)$ have a very symmetric form, for instance $p=(s,t,s,t)$ and $q=(s,-t,t,s)$ for the weights $(a,a,b,b)$, and the problem collapses to a single parameter, which can be optimized by hand. This leads to the following explicit configurations:
+
+\begin{definition}
+For $N\geq3$ we write $N=4k+e$ with $e\in\{0,1,2,3\}$, and we define $D\in V_3(\mathbb R^4)$ and weights $n$ as follows:
+\begin{enumerate}
+\item $e=0$: $D$ is formed by $3$ rows of the $4\times4$ Hadamard matrix, divided by $2$, and $n=(k,k,k,k)$.
+
+\item $e=2$: $D$ has rows $(-u,u,-v,v)$, $(1,1,1,1)/2$, $(-1,-1,1,1)/2$, with $u^2=k/N$, $v^2=(k+1)/N$, and $n=(k,k,k+1,k+1)$.
+
+\item $e$ odd: $D$ has rows $(-x,-y,-x,-w)$, $(x,-x,-y,w)$, $(-y,-x,x,w)$, with $x=(2-r)/3$, $y=(1+r)/3$, $w^2=r(2-r)/3$, where $r=\sqrt{b/N}$, and $n=(a,a,a,b)$, with $(a,b)=(k,k+1)$ for $e=1$, and $(a,b)=(k+1,k)$ for $e=3$.
+\end{enumerate}
+The corresponding point $T_N\in V_3(\mathbb R^N)$ has $n_m$ columns equal to $D^m/\sqrt{n_m}$, for $m=1,2,3,4$.
+\end{definition}
+
+Observe that $DD^t=1$ in all cases. Indeed, in the odd case the orthogonality of the rows amounts to $w^2=2xy-x^2$, and the norm condition becomes $(x+y)^2=1$. Also, $T_NT_N^t=\sum_mn_m(D^m/\sqrt{n_m})(D^m/\sqrt{n_m})^t=DD^t=1$, so $T_N\in V_3(\mathbb R^N)$. We denote by $\Pi_N$ the value of $\prod_{ij}u_{ij}^2$ at $T_N$. With the convention that the factor involving $b$ is $1$ when $b=0$, we have:
+$$\Pi_N=\begin{cases}
+N^{-3N}&(e=0)\\
+N^{-3N}\left(\dfrac{M^{2M}}{(M-1)^{M-1}(M+1)^{M+1}}\right)^2,\ M=N/2&(e=2)\\
+\left(\dfrac{r(2-r)}{3b}\right)^{3b}\left(\dfrac{(2-r)^4(1+r)^2}{729a^3}\right)^{3a}&(e\ {\rm odd})
+\end{cases}$$
+
+For instance at $N=3$ we have $(a,b)=(1,0)$ and $r=0$, the 3 columns of $T_3$ have squared entries $4/9,4/9,1/9$, in some order, and $\Pi_3=(16/729)^3$. These points are the numerical maxima found in Section 6, and we have the following result, whose proof is a direct computation, also performed numerically by the program explicit3.py:
+
+\begin{proposition}
+The points $T_N$ are critical points of $F$ on $V_3(\mathbb R^N)$, with Lagrange matrix
+$$\Lambda=2N\cdot1+\gamma\begin{pmatrix}0&-1&-1\\ -1&0&1\\ -1&1&0\end{pmatrix},\qquad\gamma=\frac{2N(2r-1)}{2-r}$$
+in the odd case, $\Lambda=2N\cdot1+4(e_{23}+e_{32})$ for $e=2$, and $\Lambda=2N\cdot1$ for $e=0$.
+\end{proposition}
+
+\begin{proof}
+We must check that each column $c$ of $T_N$ satisfies $c_i(\Lambda c)_i=2$. For $e=2$ and a column $(-u,1/2,-1/2)/\sqrt{k}$, the first equation reads $2Nu^2/k=2$, and the second one reads $(N-2)/(2k)=2$, both true, and the other columns are similar. In the odd case with $b\geq1$, the column $w(-1,1,1)/\sqrt{b}$ gives $\gamma=b/w^2-N$, which is the stated value, and the other columns lead to identities in $r$, which are verified by direct computation, including at $r=0$.
+\end{proof}
+
+Observe that $\Lambda$ is positive semidefinite. Indeed, in the odd case its eigenvalues are $2N+2\gamma=6Nr/(2-r)$, with eigenvector $(1,-1,-1)$, and $2N-\gamma=6N(1-r)/(2-r)$, twice, for $e=2$ they are $2N,2N\pm4$, and for $e=0$ we have $\Lambda=2N$. At $N=3$ we have $r=0$, and $\Lambda$ is singular, with eigenvalues $0,9,9$. Also, explicit3.py shows that for $3\leq N\leq15$ the values $\Pi_N$ agree with the numerical maxima from Section 6 to about 10 digits.
+
+In the case $e=2$, the first row of $T_N$ has entries $\pm1/\sqrt{N}$, and after changing the signs of some columns it becomes flat, the other 2 rows becoming orthogonal to $(1,\ldots,1)$, with entries of equal absolute values in each column. For this two-row problem we have the following result, which explains the formula of $\Pi_N$ for $e=2$:
+
+\begin{proposition}
+Let $N\geq4$ be even. Over the orthonormal pairs $x,y\in\mathbb R^N$ which are orthogonal to $(1,\ldots,1)$, and satisfy $|x_j|=|y_j|$ for any $j$, the maximum of $\prod_jx_j^2y_j^2$ is $N^{-2N}$ for $4|N$, and is
+$$\frac{1}{N^{2N}}\left(\frac{M^{2M}}{(M-1)^{M-1}(M+1)^{M+1}}\right)^2$$
+for $N=2M$ with $M$ odd, which is $N^N\Pi_N$.
+\end{proposition}
+
+\begin{proof}
+Write $y_j=s_jx_j$, with $s_j=\pm1$, and let $P,Q$ be the sets where $s_j=1$ and $s_j=-1$. The conditions become $\sum_Px_j^2=\sum_Qx_j^2=1/2$ and $\sum_Px_j=\sum_Qx_j=0$, and the quantity to maximize is $(\prod_Px_j^2)^2(\prod_Qx_j^2)^2$. On a set of size $q\geq2$, the maximum of $\prod x_j^2$ subject to $\sum x_j=0$ and $\sum x_j^2=1/2$ is attained, by Lagrange, when the positive entries are equal, and the negative entries are equal, and with $t$ positive entries we obtain $(2q)^{-q}(q-t)^{2t-q}t^{q-2t}$. This is maximal for $t=q/2$ when $q$ is even, with value $f(q)=(2q)^{-q}$, and for $t=(q\pm1)/2$ when $q$ is odd, with value $f(q)=(2q)^{-q}(q-1)/(q+1)$. Thus the maximum is the maximum of $f(q)^2f(N-q)^2$, and since $q\log(2q)$ is convex, the best choices are $q=N/2$ for $4|N$, and $q=M\pm1$ for $N=2M$ with $M$ odd, the remaining choice $q=M$ being worse, because the following quantity is positive:
+$$\log\frac{M^{2M}}{(M+1)^{M-1}(M-1)^{M+1}}=-M\log\Big(1-\frac{1}{M^2}\Big)+\log\frac{M+1}{M-1}.$$
+
+Now by computing $f(M+1)^2f(M-1)^2$ we obtain the formula in the statement.
+\end{proof}
+
+We now prove that the points $T_N$ are the global maxima. The argument below is from the GPT referee report on a previous version of this paper, mentioned in the acknowledgements. The idea is to use the Lagrange matrix $\Lambda$ of $T_N$ as a fixed dual variable, on each orthant of $\mathbb R^3$ separately. For $c\in\mathbb R^3$ with nonzero entries, we call sign class of $c$ the vector $sgn(c_1c_2c_3)(sgn(c_1),sgn(c_2),sgn(c_3))$, which is one of the 4 vertices of the tetrahedron from Section 6. Thus $c$ and $-c$ have the same class, and each class consists of 2 opposite open orthants. We have:
+
+\begin{lemma}
+The signed permutations of the coordinates of $\mathbb R^3$ act on the $4$ sign classes as the full symmetric group $S_4$. Also, the columns of $T_N$ lie in $4$ different classes for $N\geq4$, and in $3$ different classes for $N=3$, the columns in each class being equal.
+\end{lemma}
+
+\begin{proof}
+Changing the sign of the coordinate $i$ changes the signs of the 2 other coordinates of the class, so the sign changes act on the classes as the Klein group, transitively, and the permutations of the coordinates fix the class $(1,1,1)$, and permute the 3 other classes arbitrarily. Thus we obtain a transitive subgroup of $S_4$, whose stabilizers are $S_3$, which must be $S_4$. As for the second assertion, the columns of the matrices $D$ in Definition 7.2 are in 4 different classes, as one can check directly, and the columns of $T_N$ are the vectors $D^m/\sqrt{n_m}$.
+\end{proof}
+
+We call occupied the classes containing columns of $T_N$, namely all $4$ classes for $N\geq4$, and all classes except $(1,-1,-1)$ for $N=3$. For an occupied class $s$, we denote by $c_s$ the column of $T_N$ in this class, by $n_s\geq1$ the number of such columns, and we set $\ell_s=\sum_i\log c_{si}^2$, so that $F(T_N)=\sum_sn_s\ell_s$, the sums here and below being over the occupied classes. The key estimate is as follows:
+
+\begin{lemma}
+Let $U\in V_3(\mathbb R^N)$ have nonzero entries, with all its columns in the occupied classes, having $m_s$ columns in each such class $s$. Then we have the following estimate,
+$$F(U)\leq\sum_sm_s\ell_s,$$
+with equality if and only if all the columns of $U$ in the class $s$ are equal to $\pm c_s$, for any $s$.
+\end{lemma}
+
+\begin{proof}
+Consider the function $\psi(c)=\sum_i\log c_i^2-c^t\Lambda c/2$. Since $\Lambda$ is positive semidefinite, the Hessian of $\psi$, namely $-2diag(c_i^{-2})-\Lambda$, is negative definite, so $\psi$ is strictly concave on each open orthant. By Proposition 7.3 we have $c_i(\Lambda c)_i=2$ at $c=c_s$, which says that $\nabla\psi(c_s)=0$, so $\pm c_s$ are the unique maximum points of $\psi$ on their orthants, and summing over $i$ gives $c_s^t\Lambda c_s=6$, so $\psi(\pm c_s)=\ell_s-3$. Now since $UU^t=1$ and $tr(\Lambda)=6N$, with $c_j$ being the columns of $U$, we obtain:
+$$F(U)=\sum_j\psi(c_j)+\frac{tr(\Lambda UU^t)}{2}=\sum_j\psi(c_j)+3N\leq\sum_sm_s(\ell_s-3)+3N=\sum_sm_s\ell_s.$$
+
+The equality holds if and only if each $c_j$ is a maximum point of $\psi$ on its orthant, as stated.
+\end{proof}
+
+In order to use this estimate, we must compare $\sum_sm_s\ell_s$ with $\sum_sn_s\ell_s$, and here Lemma 7.5 allows us to move the multiplicities of $U$ between the classes, by applying a signed permutation to its rows. In the odd case with $N\geq5$, so that $b\geq1$, with $N=3a+b$ and $r^2=b/N$, we have 3 ordinary classes, with value $\ell_o$, and an exceptional class, the class $(1,-1,-1)$ of the last column of $D$, with value $\ell_*$, and the formulae of $x,y,w$ give:
+$$e^{\ell_o}=\frac{x^4y^2}{a^3},\qquad e^{\ell_*}=\left(\frac{w^2}{b}\right)^3,\qquad e^{\ell_*-\ell_o}=\frac{(1-r)^3(1+r)}{r^3(2-r)}.$$
+
+Since $(1-r)^3(1+r)-r^3(2-r)=1-2r$, we have $\ell_*<\ell_o$ for $N=1(4)$, where $b=k+1$ and $r>1/2$, and $\ell_*>\ell_o$ for $N=3(4)$ with $N\geq7$, where $b=k$ and $r<1/2$. In the case $e=2$, the column of a class of multiplicity $n$ has squared entries $1/N,1/(4n),1/(4n)$, so its value is given by $e^\ell=1/(16Nn^2)$, and the classes of multiplicity $k+1$ have smaller values. Thus, in all cases, the more a column of $T_N$ is used, the smaller its value, as in the above table. Observe also that the remainder of $N$ modulo $4$ appears here through the multiplicities of the $4$ deformed tetrahedral columns. We can now prove our main result:
+
+\begin{theorem}
+For any $N\geq3$, the maximum of $\prod_{ij}u_{ij}^2$ on $V_3(\mathbb R^N)$ is $\Pi_N$, and the maximum points are the images of $T_N$ under the permutations and sign changes of the rows and columns. Thus, we have $\lim_kI(2k\mathbb I_3)^{1/k}=\Pi_N$.
+\end{theorem}
+
+\begin{proof}
+For $4|N$ this follows from AM-GM, as explained in Section 6, the maximum points being the normalized partial Hadamard matrices, which are the images of $T_N$, by the proof of Proposition 6.1. Assume $4\nmid N$, and let $U\in V_3(\mathbb R^N)$ with nonzero entries, the other points giving $0$, with $m_s$ columns in each class $s$. By Lemma 7.5 we can replace $U$ by its image under a signed permutation of the rows, so as to assign the multiplicities $m_s$ to the classes as we wish, and we choose the assignment as follows:
+\begin{enumerate}
+\item $N=1(4)$: we put the largest $m_s$, which is $\geq k+1=b$, on the exceptional class, and we obtain $\sum_sm_s\ell_s=N\ell_o+m_*(\ell_*-\ell_o)\leq N\ell_o+b(\ell_*-\ell_o)=F(T_N)$.
+
+\item $N=3(4)$ with $N\geq7$: we put the smallest $m_s$, which is $\leq k=b$, on the exceptional class, and the same computation gives $\sum_sm_s\ell_s\leq F(T_N)$.
+
+\item $N=2(4)$: we put the 2 largest $m_s$ on the classes of multiplicity $k+1$. Their sum is $\geq2k+2$, because it is $\geq N/2=2k+1$, with equality only if all the $m_s$ are equal, which is impossible. Since $\ell_{k+1}<\ell_k$, we obtain $\sum_sm_s\ell_s\leq N\ell_k+(2k+2)(\ell_{k+1}-\ell_k)=F(T_N)$.
+
+\item $N=3$: here $U$ has 3 columns, so one class is empty, and we put it on the class $(1,-1,-1)$, which is not used by $T_3$. Since the 3 other classes have the same value $\log(16/729)$, we obtain $\sum_sm_s\ell_s=F(T_3)$.
+\end{enumerate}
+
+In all cases, Lemma 7.6 gives $F(U)\leq F(T_N)$, so the maximum is $\Pi_N$. In the case of equality, all the columns of $U$ in the class $s$ are $\pm c_s$, by Lemma 7.6, and since $UU^t=T_NT_N^t=1$, we obtain $\sum_s(m_s-n_s)c_sc_s^t=0$. But the matrices $c_sc_s^t$ are linearly independent. Indeed, the vectors $c_s$ span $\mathbb R^3$, their lines are distinct, and in a basis given by 3 of them, the remaining one, if any, has at least 2 nonzero coordinates, so its matrix has a nonzero off-diagonal entry, while the other 3 matrices are diagonal. Thus $m_s=n_s$ for any $s$, and $U$ is obtained from $T_N$ by permuting and changing the signs of the columns. Finally, the limit is the maximum, because the $L^k$ norms converge to the sup norm.
+\end{proof}
+
+\section{Three-row asymptotics}
+
+In this section we compute the exact asymptotics of $I(2k\mathbb I_3)$, for any $N\geq3$, by using Theorem 7.7 and Laplace's method, as in Section 5. At a critical point $T$ of $F$ on $V_3(\mathbb R^N)$, with Lagrange matrix $\Lambda$ as in Lemma 6.2, we use the retraction $\xi\to(1+\xi\xi^t)^{-1/2}(T+\xi)$, for $\xi$ tangent, which orthonormalizes the rows of $T+\xi$, because $(T+\xi)(T+\xi)^t=1+\xi\xi^t$. Up to order 3 this is $T+\xi-\xi\xi^tT/2$, and since $T(1/T)^t=\Lambda/2$, with $1/T$ taken entrywise, the Hessian of $F$ at $T$ is given by:
+$$Hess(\xi,\xi)=-2\sum_{ij}\frac{\xi_{ij}^2}{T_{ij}^2}-tr(\xi^t\Lambda\xi).$$
+
+For a partial Hadamard point we have $T_{ij}^2=1/N$ and $\Lambda=2N$, and we recover the value $-4N$ from Lemma 5.1. At the points $T_N$, the matrix $\Lambda$ is positive semidefinite, as explained after Proposition 7.3, so $-Hess(\xi,\xi)\geq2\sum_{ij}\xi_{ij}^2/T_{ij}^2>0$ for $\xi\neq0$, and the maximum points are nondegenerate, for any $N\geq3$. The program asym3.py computes this Hessian on the tangent space, of dimension $d=3N-6$, and at $N=3$, in the orthonormal tangent basis $(e_{ij}-e_{ji})T_3/\sqrt{2}$ with $i<j$, the eigenvalues are $27/2,18,18$. We also need the number of maximum points, which is as follows:
+
+\begin{proposition}
+For $N=4k+e\geq3$, with $e\in\{0,1,2,3\}$, the number of maximum points of $F$ on $V_3(\mathbb R^N)$ is given by
+$$K_N=\binom{4}{e}\frac{2^NN!}{(k+1)!^ek!^{4-e}},$$
+which for $4|N$ is the number of $3\times N$ partial Hadamard matrices.
+\end{proposition}
+
+\begin{proof}
+By Theorem 7.7, the maximum points are the images of $T_N$ under the group of signed permutations of the rows and columns, of order $48\cdot2^NN!$. Consider a signed permutation $P$ of the rows. If $P$ preserves the set of classes of multiplicity $k+1$, the frame $PT_N$ has $n_s$ columns in each class $s$, so it attains the bound in Lemma 7.6, and its columns in each class $s$ are $\pm c_s$, so $PT_N$ is obtained from $T_N$ by a signed permutation of the columns. If not, $PT_N$ cannot be of this form, because the multiplicities change. By Lemma 7.5 the first situation happens for $48/\binom{4}{e}$ choices of $P$, so the stabilizer of $T_N$ has order $48(k+1)!^ek!^{4-e}/\binom{4}{e}$, the column permutations being those which permute equal columns, with the signs being then uniquely determined, and this gives the formula.
+\end{proof}
+
+At $N=3$ we obtain $K_3=192$, and asym3.py checks the formula against a direct computation of the stabilizer, for all $N<60$. Let us look now at the values $\Pi_N$ themselves. The defect of the three-row maximum, with respect to the Hadamard bound $N^{-3N}$, has a simple asymptotic behavior, depending on the remainder of $N$ modulo $4$, as follows:
+
+\begin{proposition}
+With $N\to\infty$ we have the following estimates, with $\varepsilon=1$ for $N=1(4)$ and $\varepsilon=-1$ for $N=3(4)$:
+$$\log(N^{3N}\Pi_N)=\begin{cases}
+0&(N=0(4))\\
+-\frac{3}{N}+\frac{3\varepsilon}{2N^2}-\frac{47}{16N^3}+O\big(\frac{1}{N^4}\big)&(N\ {\rm odd})\\
+-\frac{4}{N}-\frac{8}{3N^3}+O\big(\frac{1}{N^5}\big)&(N=2(4))
+\end{cases}$$
+Thus $N^{3N}\Pi_N$ equals $(N-1)/(N+2)$, $(N-2)/(N+2)$, $(N-2)/(N+1)$ for $N=1,2,3(4)$, up to relative errors of order $1/N^3$.
+\end{proposition}
+
+\begin{proof}
+For $N=2(4)$, with $M=N/2$ and $x=1/M$, the formula of $\Pi_N$ gives $\log(N^{3N}\Pi_N)=-2(M-1)\log(1-x)-2(M+1)\log(1+x)=-2x-x^3/3+O(x^5)$, as claimed. For $N$ odd, we have $b=Nr^2$ and $a=N(1-r^2)/3$, and the formula of $\Pi_N$ gives $\log(N^{3N}\Pi_N)=Ng(r)$, where:
+$$g(r)=3r^2\log\frac{2-r}{3r}+(1-r^2)\log\frac{(2-r)^4}{27(1-r)^3(1+r)}.$$
+
+With $r=1/2+\delta$ we have $g=-16\delta^2/3-64\delta^3/9-320\delta^4/81+O(\delta^5)$, and since $r^2=1/4+3\varepsilon/(4N)$, we have $\delta=(\sqrt{1+3\varepsilon/N}-1)/2$, and substituting gives the result. Finally, the rational approximations follow from $\log((N-1)/(N+2))=-3/N+3/(2N^2)-3/N^3+O(1/N^4)$, and from the similar expansions in the other cases.
+\end{proof}
+
+These approximations are quite precise, even for small $N$, for instance at $N=11$ we have $N^{3N}\Pi_N=0.749962$, to be compared with $3/4$. Thus the defect is of order $3/N$ for $N$ odd, and of order $4/N$ for $N=2(4)$, which explains why the case $N=2(4)$ is worse than the neighboring odd cases, as observed in Section 6. Here are the values $N^{3N}\Pi_N$, computed with the program defect3.py, which also performs the above expansions in exact arithmetic, with filled points for $N=0,1,2(4)$, darker to lighter, empty points for $N=3(4)$, and the curves $(N-1)/(N+2)$ and $(N-2)/(N+2)$ dashed:
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.33,yscale=4]
+\draw[->] (2,0.2) -- (42,0.2) node[right] {$N$};
+\draw[->] (2,0.2) -- (2,1.12);
+\foreach \y in {0.4,0.6,0.8,1} \draw (1.8,\y) -- (2,\y) node[left] {\small$\y$};
+\foreach \x in {10,20,30,40} \draw (\x,0.19) -- (\x,0.2) node[below] {\small$\x$};
+\draw[magenta!40,dashed,domain=3:40,samples=60] plot (\x,{(\x-2)/(\x+2)});
+\draw[magenta!70,dashed,domain=3:40,samples=60] plot (\x,{(\x-1)/(\x+2)});
+\foreach \x/\y in {4/1.0000,8/1.0000,12/1.0000,16/1.0000,20/1.0000,24/1.0000,28/1.0000,32/1.0000,36/1.0000,40/1.0000} \fill[magenta] (\x,\y) circle (0.22 and 0.018);
+\foreach \x/\y in {5/0.5723,9/0.7274,13/0.8000,17/0.8421,21/0.8696,25/0.8889,29/0.9032,33/0.9143,37/0.9231} \fill[magenta!70] (\x,\y) circle (0.22 and 0.018);
+\foreach \x/\y in {6/0.5068,10/0.6685,14/0.7507,18/0.8004,22/0.8335,26/0.8573,30/0.8751,34/0.8889,38/0.9000} \fill[magenta!40] (\x,\y) circle (0.22 and 0.018);
+\foreach \x/\y in {3/0.2081,7/0.6246,11/0.7500,15/0.8125,19/0.8500,23/0.8750,27/0.8929,31/0.9063,35/0.9167,39/0.9250} \draw[magenta!70,thick] (\x,\y) circle (0.22 and 0.018);
+\end{tikzpicture}
+\end{center}
+
+Before stating our final result, let us mention that Theorem 7.7 can also be checked by computer, independently of the above proof, and that we have performed such checks, for $5\leq N\leq400$ with $4\nmid N$, as follows.
+
+First, a Gibbs variational inequality reduces the unbalanced compositions to the bound $\sum_k|D_{1k}D_{2k}D_{3k}|\leq1/2$ on $V_3(\mathbb R^4)$, which was checked by branch and bound with the program bbpm.c, run as tito.c and joshua.c on 2 laptops, and refined near the Hadamard points with randy.c, sugarray.c, bbw.c, lattice.py and tcubes.py. Then the weighted problems, in the quaternionic coordinates of Proposition 7.1, were solved by branch and bound with the program bbcert.c, along with cubes.py, coef.py and comps.py, for $N\leq7$, and with its versions aldo.c, ronda.c, conor.c, amanda.c for $9\leq N\leq39$, and rocky.c, ali.c for $41\leq N\leq400$, the job lists being produced by macjobs.py, with a total of about $4\cdot10^{11}$ boxes. All these computations are done in floating point arithmetic, without directed rounding, so they are not proofs, but they agree with Theorem 7.7 in all cases. Also, the program dual.py checks the estimate in Lemma 7.6 numerically, and here are the resulting asymptotic data, computed with asym3.py:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$N$&$\Pi_N$&$K_N$&$C_N$\\
+\hline
+3&$1.0572\cdot10^{-5}$&192&$1.0237\cdot10^{-1}$\\
+5&$1.8754\cdot10^{-11}$&7680&$1.8646\cdot10^{-3}$\\
+6&$4.9904\cdot10^{-15}$&69120&$3.8992\cdot10^{-4}$\\
+7&$1.1183\cdot10^{-18}$&322560&$4.9496\cdot10^{-5}$\\
+9&$1.2509\cdot10^{-26}$&15482880&$1.7066\cdot10^{-6}$\\
+10&$6.6851\cdot10^{-31}$&154828800&$4.4575\cdot10^{-7}$\\
+11&$3.2291\cdot10^{-35}$&756940800&$6.0891\cdot10^{-8}$\\
+13&$2.8795\cdot10^{-44}$&39360921600&$2.3817\cdot10^{-9}$\\
+14&$5.4716\cdot10^{-49}$&413289676800&$6.7213\cdot10^{-10}$\\
+15&$9.6764\cdot10^{-54}$&2066448384000&$9.4309\cdot10^{-11}$\\
+\hline
+\end{tabular}
+\end{center}
+
+At $N=3$, the program laplace3.py computes $I(2k\mathbb I_3)$ by quadrature in Euler angles, up to $k=160$, and recovers $C_3$ to 6 digits, after extrapolation in $1/k$. By the Laplace method, as in the proof of Theorem 5.5, we obtain the following result:
+
+\begin{theorem}
+For any $N\geq3$ we have, with $k\to\infty$,
+$$I(2k\mathbb I_3)=C_N\Pi_N^kk^{-d/2}\left(1+O\Big(\frac{1}{k}\Big)\right),$$
+with $d=3N-6$, with $\Pi_N$ as in Section 7, and with the constant $C_N$ given by
+$$C_N=\frac{K_N(2\pi)^{d/2}}{2^{3/2}|S^{N-1}||S^{N-2}||S^{N-3}|\det(-Hess)^{1/2}},$$
+the Hessian being taken at $T_N$, in the induced metric. For $4|N$ this is Theorem 5.5 at $p=3$, and at $N=3$ we have $C_3=2\sqrt{6}/(27\sqrt{\pi})$.
+\end{theorem}
+
+\begin{proof}
+By Theorem 7.7 the maximum points of $F$ are the $K_N$ images of $T_N$, counted in Proposition 8.1, and they are nondegenerate, with the same Hessian determinant, as explained above. Thus Laplace's method applies, exactly as in the proof of Theorem 5.3. At $N=3$ we have $d=3$, $K_3=192$, $\det(-Hess)=27\cdot18^2/2$, and $|S^2||S^1||S^0|=16\pi^2$, which gives the value of $C_3$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{aar}G.E. Andrews, R. Askey and R. Roy, Special functions, Cambridge Univ. Press (1999).
+
+\bibitem{bai}W.N. Bailey, Generalized hypergeometric series, Cambridge Univ. Press (1935).
+
+\bibitem{owg}T. Banica, The orthogonal Weingarten formula in compact form, {\em Lett. Math. Phys.} {\bf 91} (2010), 105--118.
+
+\bibitem{bcs}T. Banica, B. Collins and J.M. Schlenker, On orthogonal matrices maximizing the 1-norm, {\em Indiana Univ. Math. J.} {\bf 59} (2010), 839--856.
+
+\bibitem{int}T. Banica, B. Collins and J.M. Schlenker, On polynomial integrals over the orthogonal group, {\em J. Combin. Theory Ser. A} {\bf 118} (2011), 778--795.
+
+\bibitem{cgi}T. Banica and J.M. Schlenker, Combinatorial aspects of orthogonal group integrals, {\em Internat. J. Math.} {\bf 22} (2011), 1611--1646.
+
+\bibitem{cco}T. Cioppa and B. Collins, Matrix units in the symmetric group algebra, and unitary integration, {\tt arxiv:1307.4766}.
+
+\bibitem{col}B. Collins, Moments and cumulants of polynomial random variables on unitary groups, the Itzykson-Zuber integral, and free probability, {\em Int. Math. Res. Not.} {\bf 17} (2003), 953--982.
+
+\bibitem{cmo}B. Collins and S. Matsumoto, Weingarten calculus via orthogonality relations: new applications, {\em ALEA Lat. Am. J. Probab. Math. Stat.} {\bf 14} (2017), 631--656.
+
+\bibitem{cmv}B. Collins and S. Matsumoto, Weingarten calculus with virtual isometries, {\em SIGMA} {\bf 22} (2026), 1--23.
+
+\bibitem{cmn}B. Collins, S. Matsumoto and J. Novak, The Weingarten calculus, {\em Notices Amer. Math. Soc.} {\bf 69} (2022), 734--745.
+
+\bibitem{csn}B. Collins and P. \'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, {\em Comm. Math. Phys.} {\bf 264} (2006), 773--795.
+
+\bibitem{cki}K. Coulembier and M. Kieburg, Pizzetti formulae for Stiefel manifolds and applications, {\em Lett. Math. Phys.} {\bf 105} (2015), 1333--1376.
+
+\bibitem{dsh}P. Diaconis and M. Shahshahani, On the eigenvalues of random matrices, {\em J. Appl. Probab.} {\bf 31} (1994), 49--62.
+
+\bibitem{gor}T. Gorin, Integrals of monomials over the orthogonal group, {\em J. Math. Phys.} {\bf 43} (2002), 3342--3351.
+
+\bibitem{glo}T. Gorin and G.V. L\'opez, Monomial integrals on the classical groups, {\em J. Math. Phys.} {\bf 49} (2008), 013503.
+
+\bibitem{hua}L.K. Hua, Harmonic analysis of functions of several complex variables in the classical domains, AMS (1963).
+
+\bibitem{mui}R.J. Muirhead, Aspects of multivariate statistical theory, Wiley (1982).
+
+\bibitem{ne1}Y.A. Neretin, Hua type integrals over unitary groups and over projective limits of unitary groups, {\em Duke Math. J.} {\bf 114} (2002), 239--266.
+
+\bibitem{ne2}Y.A. Neretin, Matrix beta-integrals: an overview, {\tt arxiv:1411.2110}.
+
+\bibitem{pwz}M. Petkov\v sek, H.S. Wilf and D. Zeilberger, A=B, A.K. Peters (1996).
+
+\bibitem{sze}G. Szeg\"o, Orthogonal polynomials, AMS (1939).
+
+\bibitem{sew}Teo B and Claude F, The super-easy Weingarten formula, zenodo:24803170 (2026).
+
+\bibitem{ull}N. Ullah, Invariance hypothesis and higher correlations of Hamiltonian matrix elements, {\em Nuclear Phys.} {\bf 58} (1964), 65--71.
+
+\bibitem{wei}D. Weingarten, Asymptotic behavior of group integrals in the limit of infinite rank, {\em J. Math. Phys.} {\bf 19} (1978), 999--1001.
+
+\bibitem{won}R. Wong, Asymptotic approximations of integrals, Academic Press (1989).
+
+\end{thebibliography}
+
+\end{document}
