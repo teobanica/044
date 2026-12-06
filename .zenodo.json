@@ -1,0 +1,27 @@
+{  "title": "Gaussian conditioning for orthogonal group integrals",
+  "description": "<p>We show that the polynomial integrals over the first p rows of the orthogonal group O<sub>N</sub> can be written as integrals over the Lagrange multipliers of the orthogonality conditions, the columns becoming independent Gaussian vectors, with complex covariance, integrated against a complex weight. In the two-row case this gives a one-variable formula, over the latitude of the first entry, from which the flipping, compression and transmutation properties found in previous work follow at once. In the 2 &times; 2 case we obtain balanced <sub>4</sub>F<sub>3</sub> series of Racah type, via Jacobi polynomials, which prove 2 formulae conjectured in previous work. We then compute the exact asymptotics of the two-row integrals with all exponents equal, the parity of N appearing via Legendre polynomials. In the three-row case the remainder of N modulo 4 comes into play: we find the maxima and the growth rates for any N, the maximum points being explicit deformations of tetrahedral partial Hadamard configurations, found via quaternions, with optimality proved by Lagrangian duality on the orthants, and we compute the exact asymptotics.</p><p>The record contains the paper, with its TeX source, and the Python and C programs used for the computations in it.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Claude"
+    }
+  ],
+  "keywords": [
+    "orthogonal group",
+    "Haar measure",
+    "polynomial integral",
+    "Gaussian conditioning",
+    "Weingarten formula",
+    "hypergeometric series",
+    "Legendre polynomial",
+    "Laplace method",
+    "Stiefel manifold",
+    "Hadamard matrix"
+  ]
+}
